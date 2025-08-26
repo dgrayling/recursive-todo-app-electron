@@ -10,6 +10,9 @@ function App(): React.JSX.Element {
     const value = inputRef.current?.value
     if (value) {
       addTask(value)
+      if (inputRef.current) {
+        inputRef.current.value = ''
+      }
     }
   }
 

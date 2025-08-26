@@ -32,6 +32,8 @@ function createWindow(): void {
   }
 }
 
+const tasks: string[] = []
+
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.electron')
 
@@ -39,7 +41,11 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  ipcMain.on('addTask', (event, value) => console.log('addTask:', value))
+  ipcMain.on('addTask', (_, value) => {
+    console.log('addTask:', value)
+    tasks.push(value)
+    console.log('tasks:', tasks)
+  })
 
   createWindow()
 
