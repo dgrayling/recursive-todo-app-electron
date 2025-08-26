@@ -1,22 +1,29 @@
-import React from 'react'
+import React, { useRef } from 'react'
 
 function App(): React.JSX.Element {
-  const [inputValue, setInputValue] = React.useState('')
-  const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const addTask = (value: string): void => window.electron.ipcRenderer.send('addTask', value)
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+    e.preventDefault()
+    const value = inputRef.current?.value
+    if (value) {
+      addTask(value)
+    }
+  }
 
   return (
     <div className="app-container">
       <div className="input-container">
-        <div className="input-box">
+        <form className="input-box" onSubmit={handleSubmit}>
           <input
             type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            ref={inputRef}
             placeholder="Type something..."
             className="styled-input"
-            onSubmit={ipcHandle}
           />
-        </div>
+        </form>
       </div>
       <style>{`
         .app-container {
