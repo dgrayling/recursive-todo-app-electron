@@ -18,7 +18,7 @@ export const TaskList: React.FC = () => {
         .tasks-list {
           margin-top: 120px;
           width: 100%;
-          max-width: 500px;
+          max-width: 80vw;
           padding: 0 20px;
         }
         .tasks-list h3 {

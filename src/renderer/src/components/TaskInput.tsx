@@ -41,7 +41,7 @@ export const TaskInput: React.FC = () => {
         }
         .input-box {
           width: 100%;
-          max-width: 500px;
+          max-width: 80vw;
           padding: 0 20px;
         }
         .styled-input {
