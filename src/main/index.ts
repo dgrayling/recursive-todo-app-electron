@@ -56,8 +56,6 @@ app.whenReady().then(() => {
     return tasks
   })
 
-  ipcMain.handle('ping', () => 'pong')
-
   createWindow()
 
   app.on('activate', function () {

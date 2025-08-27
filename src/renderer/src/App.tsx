@@ -1,66 +1,44 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
+import { TaskInput } from './components/TaskInput'
+import { TaskList } from './components/TaskList'
+const api = (globalThis.window as any).api
 
 function App(): React.JSX.Element {
-  const inputRef = useRef<HTMLInputElement>(null)
   const [tasks, setTasks] = useState<string[]>([])
 
   // Load initial tasks and set up listener for task updates
   useEffect(() => {
     // Set up the task update listener
-    const removeListener = (window as any).api?.onTasksUpdated?.((updatedTasks: string[]) => {
+    const removeListener = api?.onTasksUpdated?.((updatedTasks: string[]) => {
       setTasks(updatedTasks)
     })
 
-    // Clean up the listener when component unmounts
+    // Clean up the listener when the component unmounts
     return () => {
-      if (removeListener && typeof removeListener === 'function') {
-        removeListener()
-      }
+      if (removeListener) removeListener()
     }
   }, [])
 
   const addTask = useCallback(async (value: string): Promise<void> => {
     try {
-      await (window as any).api?.addTask?.(value)
+      await api?.addTask?.(value)
     } catch (error) {
       console.error('Failed to add task:', error)
     }
   }, [])
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
-    e.preventDefault()
-    const value = inputRef.current?.value
-    if (value) {
-      addTask(value)
-      if (inputRef.current) {
-        inputRef.current.value = ''
-      }
-    }
-  }
-
   return (
     <div className="app-container">
-      <div className="input-container">
-        <form className="input-box" onSubmit={handleSubmit}>
-          <input
-            type="text"
-            ref={inputRef}
-            placeholder="Type something..."
-            className="styled-input"
-          />
-        </form>
-      </div>
-      {tasks.length > 0 && (
-        <div className="tasks-list">
-          <h3>Tasks:</h3>
-          <ul>
-            {tasks.map((task, index) => (
-              <li key={index}>{task}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <TaskInput onAddTask={addTask} />
+      <TaskList tasks={tasks} />
       <style>{`
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+            Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
         .app-container {
           display: flex;
           flex-direction: column;
@@ -70,33 +48,7 @@ function App(): React.JSX.Element {
           background: #f5f7fa;
           padding: 20px;
           padding-top: 40px;
-        }
-        .input-container {
-          position: fixed;
-          top: 40px;
-          width: 100%;
-          background: #f5f7fa;
-          padding: 20px 0;
-          z-index: 10;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-        .tasks-list {
-          margin-top: 120px;
-          width: 100%;
-        }
-        .tasks-list ul {
-          list-style: none;
-          padding: 0;
-          margin: 10px 0 0;
-        }
-        .tasks-list li {
-          padding: 8px 12px;
-          background: white;
-          margin-bottom: 5px;
-          border-radius: 4px;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+          box-sizing: border-box;
         }
         .input-box {
           position: relative;
