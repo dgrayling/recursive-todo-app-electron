@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { useElectronState } from '../useElectronState'
-import { Task } from '../useElectronState'
+import { Task, useElectronState } from '../useElectronState'
 
 interface TaskItemProps {
   task: Task
@@ -86,9 +85,6 @@ const SubtaskForm: React.FC<SubtaskFormProps> = ({ onAddSubtask }) => {
         className="subtask-input"
         autoFocus
       />
-      <button type="submit" className="add-subtask-btn">
-        Add
-      </button>
     </form>
   )
 }
