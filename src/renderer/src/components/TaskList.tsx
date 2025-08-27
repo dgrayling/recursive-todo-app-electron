@@ -1,17 +1,16 @@
-import React from 'react';
+import React from 'react'
+import { useElectronState } from '../useElectronState'
 
-interface TaskListProps {
-  tasks: string[];
-}
+export const TaskList: React.FC = () => {
+  const [state] = useElectronState()
 
-export const TaskList: React.FC<TaskListProps> = ({ tasks }) => {
-  if (tasks.length === 0) return null;
+  if (state.tasks.length === 0) return null
 
   return (
     <div className="tasks-list">
       <h3>Tasks:</h3>
       <ul>
-        {tasks.map((task, index) => (
+        {state.tasks.map((task, index) => (
           <li key={index}>{task}</li>
         ))}
       </ul>
@@ -50,7 +49,7 @@ export const TaskList: React.FC<TaskListProps> = ({ tasks }) => {
         }
       `}</style>
     </div>
-  );
-};
+  )
+}
 
-export default TaskList;
+export default TaskList

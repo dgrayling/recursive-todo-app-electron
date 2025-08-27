@@ -1,22 +1,21 @@
-import React, { useRef, FormEvent } from 'react';
+import React, { FormEvent, useRef } from 'react'
+import { useElectronState } from '../useElectronState'
 
-interface TaskInputProps {
-  onAddTask: (value: string) => Promise<void>;
-}
+export const TaskInput: React.FC = () => {
+  const [state, setState] = useElectronState()
 
-export const TaskInput: React.FC<TaskInputProps> = ({ onAddTask }) => {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null)
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    const value = inputRef.current?.value;
+  const handleSubmit = async (e: FormEvent): Promise<void> => {
+    e.preventDefault()
+    const value = inputRef.current?.value
     if (value) {
-      await onAddTask(value);
+      setState({ tasks: [...state.tasks, value] })
       if (inputRef.current) {
-        inputRef.current.value = '';
+        inputRef.current.value = ''
       }
     }
-  };
+  }
 
   return (
     <div className="input-container">
@@ -60,7 +59,7 @@ export const TaskInput: React.FC<TaskInputProps> = ({ onAddTask }) => {
         }
       `}</style>
     </div>
-  );
-};
+  )
+}
 
-export default TaskInput;
+export default TaskInput

@@ -32,28 +32,11 @@ function createWindow(): void {
   }
 }
 
-const tasks: string[] = []
-
-// Add task and notify renderer
-function addTask(task: string): string[] {
-  tasks.push(task)
-  // Notify all windows about the update
-  BrowserWindow.getAllWindows().forEach((window) => {
-    window.webContents.send('tasks-updated', tasks)
-  })
-  return tasks
-}
-
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.electron')
 
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
-  })
-
-  ipcMain.handle('addTask', (_, task: string) => {
-    addTask(task)
-    return tasks
   })
 
   createWindow()
@@ -68,3 +51,21 @@ app.on('window-all-closed', () => {
     app.quit()
   }
 })
+
+// State
+let state = {
+  tasks: []
+}
+
+ipcMain.handle('get-state', () => state)
+
+ipcMain.on('set-state', (event, partial) => {
+  state = { ...state, ...partial }
+  broadcastState()
+})
+
+function broadcastState(): void {
+  BrowserWindow.getAllWindows().forEach((win) => {
+    win.webContents.send('state-update', state)
+  })
+}

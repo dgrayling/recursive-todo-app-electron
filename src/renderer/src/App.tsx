@@ -1,36 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React from 'react'
 import { TaskInput } from './components/TaskInput'
 import { TaskList } from './components/TaskList'
-const api = (globalThis.window as any).api
 
 function App(): React.JSX.Element {
-  const [tasks, setTasks] = useState<string[]>([])
-
-  // Load initial tasks and set up listener for task updates
-  useEffect(() => {
-    // Set up the task update listener
-    const removeListener = api?.onTasksUpdated?.((updatedTasks: string[]) => {
-      setTasks(updatedTasks)
-    })
-
-    // Clean up the listener when the component unmounts
-    return () => {
-      if (removeListener) removeListener()
-    }
-  }, [])
-
-  const addTask = useCallback(async (value: string): Promise<void> => {
-    try {
-      await api?.addTask?.(value)
-    } catch (error) {
-      console.error('Failed to add task:', error)
-    }
-  }, [])
-
   return (
     <div className="app-container">
-      <TaskInput onAddTask={addTask} />
-      <TaskList tasks={tasks} />
+      <TaskInput />
+      <TaskList />
       <style>{`
         body {
           margin: 0;
