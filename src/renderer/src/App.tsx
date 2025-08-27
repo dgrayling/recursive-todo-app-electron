@@ -1,9 +1,31 @@
-import React, { useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 function App(): React.JSX.Element {
   const inputRef = useRef<HTMLInputElement>(null)
+  const [tasks, setTasks] = useState<string[]>([])
 
-  const addTask = (value: string): void => window.electron.ipcRenderer.send('addTask', value)
+  // Load initial tasks and set up listener for task updates
+  useEffect(() => {
+    // Set up the task update listener
+    const removeListener = (window as any).api?.onTasksUpdated?.((updatedTasks: string[]) => {
+      setTasks(updatedTasks)
+    })
+
+    // Clean up the listener when component unmounts
+    return () => {
+      if (removeListener && typeof removeListener === 'function') {
+        removeListener()
+      }
+    }
+  }, [])
+
+  const addTask = useCallback(async (value: string): Promise<void> => {
+    try {
+      await (window as any).api?.addTask?.(value)
+    } catch (error) {
+      console.error('Failed to add task:', error)
+    }
+  }, [])
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault()
@@ -28,6 +50,16 @@ function App(): React.JSX.Element {
           />
         </form>
       </div>
+      {tasks.length > 0 && (
+        <div className="tasks-list">
+          <h3>Tasks:</h3>
+          <ul>
+            {tasks.map((task, index) => (
+              <li key={index}>{task}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <style>{`
         .app-container {
           display: flex;
@@ -45,6 +77,22 @@ function App(): React.JSX.Element {
           gap: 12px;
           width: 100%;
           max-width: 500px;
+        }
+        .tasks-list {
+          margin-top: 20px;
+          width: 100%;
+        }
+        .tasks-list ul {
+          list-style: none;
+          padding: 0;
+          margin: 10px 0 0;
+        }
+        .tasks-list li {
+          padding: 8px 12px;
+          background: white;
+          margin-bottom: 5px;
+          border-radius: 4px;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
         .input-box {
           position: relative;
