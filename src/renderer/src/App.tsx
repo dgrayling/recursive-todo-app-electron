@@ -63,15 +63,22 @@ function App(): React.JSX.Element {
       <style>{`
         .app-container {
           display: flex;
-          justify-content: center;
+          flex-direction: column;
           align-items: center;
           min-height: 100vh;
           min-width: 100vw;
           background: #f5f7fa;
           padding: 20px;
+          padding-top: 40px;
         }
         .input-container {
-          position: relative;
+          position: fixed;
+          top: 40px;
+          width: 100%;
+          max-width: 500px;
+          background: #f5f7fa;
+          padding: 20px 0;
+          z-index: 10;
           display: flex;
           align-items: center;
           gap: 12px;
@@ -79,8 +86,9 @@ function App(): React.JSX.Element {
           max-width: 500px;
         }
         .tasks-list {
-          margin-top: 20px;
+          margin-top: 120px;
           width: 100%;
+          max-width: 500px;
         }
         .tasks-list ul {
           list-style: none;
