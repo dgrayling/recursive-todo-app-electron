@@ -8,9 +8,14 @@ export const TaskInput: React.FC = () => {
 
   const handleSubmit = async (e: FormEvent): Promise<void> => {
     e.preventDefault()
-    const value = inputRef.current?.value
+    const value = inputRef.current?.value.trim()
     if (value) {
-      setState({ tasks: [...state.tasks, value] })
+      const newTask = {
+        id: Date.now().toString(),
+        text: value,
+        subtasks: []
+      }
+      setState({ tasks: [...state.tasks, newTask] })
       if (inputRef.current) {
         inputRef.current.value = ''
       }

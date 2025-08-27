@@ -2,8 +2,19 @@ import { useEffect, useState } from 'react'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const electronAPI = (window as unknown as any).electronAPI
 
+interface Subtask {
+  id: string
+  text: string
+}
+
+interface Task {
+  id: string
+  text: string
+  subtasks: Subtask[]
+}
+
 interface State {
-  tasks: string[]
+  tasks: Task[]
   [key: string]: unknown
 }
 
