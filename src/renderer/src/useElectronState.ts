@@ -2,15 +2,14 @@ import { useEffect, useState } from 'react'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const electronAPI = (window as unknown as any).electronAPI
 
-interface Subtask {
+export interface TaskBase {
   id: string
   text: string
+  isExpanded?: boolean
 }
 
-interface Task {
-  id: string
-  text: string
-  subtasks: Subtask[]
+export interface Task extends TaskBase {
+  subtasks: Task[]
 }
 
 interface State {
