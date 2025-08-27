@@ -19,10 +19,10 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, level = 0, onAddSubtask, onTo
   }
 
   return (
-    <li 
-      className="task-item" 
-      style={{ 
-        marginLeft: `${level * 16}px`,
+    <li
+      className="task-item"
+      style={{
+        marginLeft: `16 px`,
         borderLeft: `3px solid ${getLevelColor(level)}`
       }}
     >
@@ -188,23 +188,25 @@ export const TaskList: React.FC = () => {
           position: relative;
           max-width: 100%;
           box-sizing: border-box;
-          padding: 12px 16px;
+          padding: 12px 16px 12px calc(16px + (var(--level, 0) * 12px));
+          border-left: 3px solid var(--level-color, #4a6cf7);
         }
         
-        .task-item[style*="margin-left: 16px"] {
+        .task-item[style*="--level: 1"] {
           background: #f9f9ff;
         }
         
-        .task-item[style*="margin-left: 32px"] {
+        .task-item[style*="--level: 2"] {
           background: #f4f4ff;
         }
         
-        .task-item[style*="margin-left: 48px"] {
+        .task-item[style*="--level: 3"] {
           background: #f0f0ff;
         }
         
-        .task-item[style*="margin-left: 64px"],
-        .task-item[style*="margin-left: 80px"] {
+        .task-item[style*="--level: 4"],
+        .task-item[style*="--level: 5"],
+        .task-item[style*="--level: 6"] {
           background: #eaeaff;
         }
         
