@@ -19,7 +19,13 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, level = 0, onAddSubtask, onTo
   }
 
   return (
-    <li className="task-item" style={{ marginLeft: `${level * 16}px` }}>
+    <li 
+      className="task-item" 
+      style={{ 
+        marginLeft: `${level * 16}px`,
+        borderLeft: `3px solid ${getLevelColor(level)}`
+      }}
+    >
       <div className="task-header">
         {hasSubtasks && (
           <button
@@ -87,6 +93,11 @@ const SubtaskForm: React.FC<SubtaskFormProps> = ({ onAddSubtask }) => {
       />
     </form>
   )
+}
+
+const getLevelColor = (level: number): string => {
+  const colors = ['#4a6cf7', '#7f5af0', '#2cb67d', '#ff8c00', '#e53170']
+  return colors[level % colors.length]
 }
 
 export const TaskList: React.FC = () => {
@@ -169,7 +180,7 @@ export const TaskList: React.FC = () => {
           margin: 0;
         }
         .task-item {
-          background: white;
+          background: #ffffff;
           margin: 0 0 8px 0;
           border-radius: 6px;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
@@ -177,6 +188,24 @@ export const TaskList: React.FC = () => {
           position: relative;
           max-width: 100%;
           box-sizing: border-box;
+          padding: 12px 16px;
+        }
+        
+        .task-item[style*="margin-left: 16px"] {
+          background: #f9f9ff;
+        }
+        
+        .task-item[style*="margin-left: 32px"] {
+          background: #f4f4ff;
+        }
+        
+        .task-item[style*="margin-left: 48px"] {
+          background: #f0f0ff;
+        }
+        
+        .task-item[style*="margin-left: 64px"],
+        .task-item[style*="margin-left: 80px"] {
+          background: #eaeaff;
         }
         
         .task-header {
