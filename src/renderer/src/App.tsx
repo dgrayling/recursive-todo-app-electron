@@ -75,20 +75,16 @@ function App(): React.JSX.Element {
           position: fixed;
           top: 40px;
           width: 100%;
-          max-width: 500px;
           background: #f5f7fa;
           padding: 20px 0;
           z-index: 10;
           display: flex;
           align-items: center;
           gap: 12px;
-          width: 100%;
-          max-width: 500px;
         }
         .tasks-list {
           margin-top: 120px;
           width: 100%;
-          max-width: 500px;
         }
         .tasks-list ul {
           list-style: none;
