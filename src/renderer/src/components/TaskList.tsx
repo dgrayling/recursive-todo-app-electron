@@ -169,13 +169,14 @@ export const TaskList: React.FC = () => {
           margin: 0;
         }
         .task-item {
-          padding: 12px 16px;
           background: white;
-          margin-bottom: 8px;
+          margin: 0 0 8px 0;
           border-radius: 6px;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
           transition: all 0.2s ease;
           position: relative;
+          max-width: 100%;
+          box-sizing: border-box;
         }
         
         .task-header {
@@ -253,20 +254,23 @@ export const TaskList: React.FC = () => {
         }
         
         .subtasks {
-          margin-top: 8px;
-          padding-left: 0;
           list-style: none;
-          border-left: 2px solid #eee;
-          margin-left: 8px;
-          padding-left: 8px;
         }
         
         .subtask-input {
           font-size: 14px;
-          padding: 6px 8px;
-          border: 1px solid #ddd;
+          padding: 8px 12px;
+          border: 1px solid #d0d0d0;
           border-radius: 4px;
           width: 100%;
+          box-sizing: border-box;
+          transition: border-color 0.2s ease;
+        }
+        
+        .subtask-input:focus {
+          outline: none;
+          border-color: #4a6cf7;
+          box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.1);
         }
       `}</style>
     </div>
