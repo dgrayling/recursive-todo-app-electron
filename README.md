@@ -1,6 +1,6 @@
 # electron-app
 
-An Electron application with React and TypeScript
+Making a todo app with subtasks, retiring for now to work out a better way of managing data
 
 ## Recommended IDE Setup
 
